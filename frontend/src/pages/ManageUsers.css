@@ -1,0 +1,334 @@
+
+/* ==================================
+   ELITEEVENTS - MANAGE USERS
+================================== */
+
+.manage-users-page {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 38px;
+  background: #10101A;
+  color: #F5F3FF;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.users-eyebrow {
+  color: #A78BFA;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.users-header h1 {
+  color: #F5F3FF;
+  font-size: 32px;
+  font-weight: 750;
+  margin: 12px 0 8px;
+}
+
+.users-header p {
+  color: #A5A2B5;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* TOTAL USERS CARD */
+
+.users-total-card {
+  min-width: 175px;
+  padding: 20px 24px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #29213F, #1B1A2B);
+  border: 1px solid rgba(134, 87, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.users-total-card span {
+  color: #C5B9E8;
+  font-size: 12px;
+}
+
+.users-total-card strong {
+  color: #B99AFF;
+  font-size: 32px;
+}
+
+.users-total-card small {
+  color: #A5A2B5;
+  font-size: 11px;
+}
+
+/* MAIN CARD */
+
+.users-content-card {
+  background: #191925;
+  border: 1px solid #302A43;
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.users-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.users-card-header h2 {
+  color: #F5F3FF;
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.users-card-header p {
+  color: #A5A2B5;
+  font-size: 13px;
+  margin: 0;
+}
+
+.users-count {
+  background: rgba(134, 87, 255, 0.14);
+  border: 1px solid rgba(134, 87, 255, 0.3);
+  color: #B99AFF;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* TABLE */
+
+.users-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 600px;
+}
+
+.users-table thead {
+  background: #211E32;
+}
+
+.users-table th {
+  color: #B7A5E9;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  padding: 17px 18px;
+  white-space: nowrap;
+}
+
+.users-table td {
+  color: #F5F3FF;
+  font-size: 13px;
+  padding: 17px 18px;
+  border-bottom: 1px solid #302A43;
+}
+
+.users-table tbody tr {
+  transition: background 0.25s ease;
+}
+
+.users-table tbody tr:hover {
+  background: rgba(134, 87, 255, 0.07);
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* USER NAME AND AVATAR */
+
+.user-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+}
+
+.user-avatar {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8657FF, #5D35C7);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.user-email {
+  color: #C0BDCE !important;
+}
+
+/* ROLE */
+
+.user-role {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.admin-role {
+  background: rgba(255, 155, 98, 0.13);
+  color: #FFB184;
+  border: 1px solid rgba(255, 155, 98, 0.3);
+}
+
+.regular-role {
+  background: rgba(134, 87, 255, 0.14);
+  color: #B99AFF;
+  border: 1px solid rgba(134, 87, 255, 0.3);
+}
+
+/* STATUS */
+
+.user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #55D6A1;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #55D6A1;
+  box-shadow: 0 0 8px rgba(85, 214, 161, 0.45);
+}
+
+/* LOADING / EMPTY / ERROR */
+
+.users-message {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #A5A2B5;
+}
+
+.users-message h3 {
+  color: #F5F3FF;
+  font-size: 17px;
+  margin: 12px 0 5px;
+}
+
+.users-message p {
+  font-size: 13px;
+}
+
+.users-empty-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  background: rgba(134, 87, 255, 0.14);
+  color: #B99AFF;
+  font-size: 27px;
+}
+
+.users-loader {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #38304D;
+  border-top-color: #8657FF;
+  border-radius: 50%;
+  animation: usersSpin 0.8s linear infinite;
+}
+
+@keyframes usersSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.users-error {
+  color: #FF9B9B;
+}
+
+/* FOOTER */
+
+.users-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+  color: #777389;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .manage-users-page {
+    padding: 22px 16px;
+  }
+
+  .users-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .users-total-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .users-content-card {
+    padding: 17px;
+  }
+
+  .users-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .users-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .users-header h1 {
+    font-size: 26px;
+  }
+
+  .users-content-card {
+    padding: 13px;
+  }
+}

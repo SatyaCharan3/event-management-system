@@ -1,0 +1,646 @@
+
+/* =========================================
+   ELITEEVENTS - ADMIN QR TICKET SCANNER
+   Premium Midnight + Violet Theme
+========================================= */
+
+.admin-ticket-page {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 100vh;
+  background: #10101A;
+  color: #F5F3FF;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   MAIN CONTENT LAYOUT
+========================================= */
+
+.ticket-scanner-main {
+  flex: 1;
+  width: calc(100% - 260px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 260px;
+  padding: 38px 42px;
+  box-sizing: border-box;
+  background: #10101A;
+  position: relative;
+  top: 0;
+  overflow-x: hidden;
+}
+
+/* Sidebar positioning */
+
+.admin-ticket-page .admin-sidebar {
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ticket-scanner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.ticket-eyebrow {
+  color: #A78BFA;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.ticket-scanner-header h1 {
+  font-size: 30px;
+  font-weight: 750;
+  margin: 0 0 9px;
+  color: #F5F3FF;
+}
+
+.ticket-scanner-header p {
+  color: #A5A2B5;
+  font-size: 14px;
+  margin: 0;
+}
+
+.scanner-header-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #8657FF, #5426C7);
+  box-shadow: 0 8px 30px rgba(134, 87, 255, 0.25);
+  font-size: 28px;
+}
+
+/* =========================================
+   INFORMATION CARDS
+========================================= */
+
+.scanner-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.scanner-info-card {
+  background: #191925;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  border-radius: 16px;
+  padding: 21px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: 0.25s ease;
+}
+
+.scanner-info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(134, 87, 255, 0.4);
+}
+
+.scanner-info-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.scanner-info-icon.purple {
+  color: #BCA7FF;
+  background: rgba(134, 87, 255, 0.16);
+}
+
+.scanner-info-icon.orange {
+  color: #FFB184;
+  background: rgba(255, 155, 98, 0.14);
+}
+
+.scanner-info-icon.green {
+  color: #55D6A1;
+  background: rgba(85, 214, 161, 0.13);
+}
+
+.scanner-info-card h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: #F5F3FF;
+}
+
+.scanner-info-card p {
+  color: #A5A2B5;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   MAIN GRID
+========================================= */
+
+.scanner-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.scanner-camera-card,
+.scanner-result-card {
+  background: #191925;
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  border-radius: 19px;
+  padding: 25px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.scanner-card-heading,
+.scanner-result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.scanner-card-heading h2,
+.scanner-result-heading h2 {
+  font-size: 17px;
+  margin: 0 0 7px;
+  color: #F5F3FF;
+}
+
+.scanner-card-heading p,
+.scanner-result-heading p {
+  color: #A5A2B5;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.scanner-live-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #55D6A1;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 8px 10px;
+  background: rgba(85, 214, 161, 0.09);
+  border: 1px solid rgba(85, 214, 161, 0.2);
+  border-radius: 20px;
+}
+
+.scanner-live-label span,
+.ticket-status-pill span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55D6A1;
+}
+
+/* =========================================
+   CAMERA SCANNER
+========================================= */
+
+.scanner-camera-area {
+  background: #10101A;
+  border: 1px solid rgba(134, 87, 255, 0.2);
+  border-radius: 15px;
+  padding: 15px;
+  overflow: hidden;
+  min-height: 300px;
+  box-sizing: border-box;
+}
+
+#eliteevents-qr-reader {
+  width: 100%;
+  border: none !important;
+  color: #F5F3FF;
+  background: transparent;
+}
+
+#eliteevents-qr-reader video {
+  border-radius: 10px;
+  object-fit: cover;
+  max-width: 100%;
+}
+
+#eliteevents-qr-reader img {
+  display: inline-block;
+}
+
+#eliteevents-qr-reader__dashboard {
+  padding-top: 12px;
+}
+
+#eliteevents-qr-reader__dashboard button {
+  background: linear-gradient(135deg, #8657FF, #6935E8) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 9px 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  margin: 5px;
+}
+
+#eliteevents-qr-reader__dashboard select {
+  background: #211E32 !important;
+  color: #F5F3FF !important;
+  border: 1px solid rgba(167, 139, 250, 0.3) !important;
+  border-radius: 7px !important;
+  padding: 8px !important;
+  max-width: 100%;
+}
+
+#eliteevents-qr-reader__dashboard a {
+  color: #A78BFA !important;
+}
+
+#eliteevents-qr-reader__status_span {
+  color: #A5A2B5 !important;
+  font-size: 12px;
+}
+
+/* Scanner instruction */
+
+.scanner-instruction {
+  color: #A5A2B5;
+  font-size: 12px;
+  text-align: center;
+  padding: 18px 5px 2px;
+}
+
+.scanner-instruction span {
+  color: #A78BFA;
+  margin-right: 6px;
+}
+
+/* =========================================
+   PROCESSING AND ERROR MESSAGES
+========================================= */
+
+.scanner-message {
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 17px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.scanner-processing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #C9B9FF;
+  background: rgba(134, 87, 255, 0.1);
+  border: 1px solid rgba(134, 87, 255, 0.25);
+}
+
+.scanner-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(167, 139, 250, 0.25);
+  border-top-color: #A78BFA;
+  border-radius: 50%;
+  animation: scanner-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes scanner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scanner-error {
+  background: rgba(255, 90, 110, 0.09);
+  border: 1px solid rgba(255, 90, 110, 0.25);
+  color: #FF9BA8;
+}
+
+.scanner-error strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.scanner-error p {
+  margin: 0 0 12px;
+}
+
+.scanner-error button {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: #8657FF;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* =========================================
+   EMPTY RESULT
+========================================= */
+
+.scanner-empty {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.scanner-empty-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #A78BFA;
+  font-size: 34px;
+  background: rgba(134, 87, 255, 0.12);
+  border: 1px solid rgba(134, 87, 255, 0.2);
+  margin-bottom: 20px;
+}
+
+.scanner-empty h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+  color: #F5F3FF;
+}
+
+.scanner-empty p {
+  color: #A5A2B5;
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 260px;
+  margin: 0;
+}
+
+/* =========================================
+   SUCCESS RESULT
+========================================= */
+
+.scanner-success-result {
+  text-align: center;
+}
+
+.ticket-success-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 10px auto 15px;
+  background: rgba(85, 214, 161, 0.13);
+  border: 1px solid rgba(85, 214, 161, 0.35);
+  color: #55D6A1;
+  font-size: 31px;
+  font-weight: 800;
+}
+
+.scanner-success-result h3 {
+  font-size: 21px;
+  margin: 0 0 8px;
+  color: #55D6A1;
+}
+
+.ticket-success-caption {
+  color: #A5A2B5;
+  font-size: 12px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+}
+
+.ticket-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  color: #55D6A1;
+  background: rgba(85, 214, 161, 0.1);
+  border: 1px solid rgba(85, 214, 161, 0.25);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 20px;
+}
+
+/* Ticket details */
+
+.ticket-detail-list {
+  border-top: 1px solid rgba(167, 139, 250, 0.15);
+  text-align: left;
+}
+
+.ticket-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 2px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+}
+
+.ticket-detail-row span {
+  color: #A5A2B5;
+  font-size: 12px;
+}
+
+.ticket-detail-row strong {
+  color: #F5F3FF;
+  font-size: 12px;
+  text-align: right;
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+
+.ticket-detail-row .paid-text,
+.ticket-detail-row .used-text {
+  color: #55D6A1;
+  text-transform: capitalize;
+}
+
+/* Scan next button */
+
+.scan-next-button {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  margin-top: 22px;
+  padding: 14px;
+  color: white;
+  background: linear-gradient(135deg, #8657FF, #6935E8);
+  box-shadow: 0 7px 20px rgba(105, 53, 232, 0.22);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.scan-next-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(105, 53, 232, 0.35);
+}
+
+/* =========================================
+   INVALID TICKET RESULT
+========================================= */
+
+.scanner-error-details {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.scanner-error-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 90, 110, 0.1);
+  border: 1px solid rgba(255, 90, 110, 0.25);
+  color: #FF788B;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.scanner-error-details h3 {
+  color: #FF788B;
+  font-size: 17px;
+  margin: 0 0 9px;
+}
+
+.scanner-error-details p {
+  color: #A5A2B5;
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 250px;
+  margin: 0;
+}
+
+/* =========================================
+   FOOTER SECURITY NOTE
+========================================= */
+
+.scanner-security-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #A5A2B5;
+  font-size: 12px;
+  margin-top: 23px;
+  padding-bottom: 15px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .ticket-scanner-main {
+    padding: 30px 24px;
+  }
+
+  .scanner-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scanner-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .admin-ticket-page {
+    display: block;
+  }
+
+  .ticket-scanner-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 25px 16px;
+  }
+
+  .ticket-scanner-header h1 {
+    font-size: 24px;
+  }
+
+  .scanner-header-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 23px;
+  }
+
+  .scanner-camera-card,
+  .scanner-result-card {
+    padding: 17px;
+  }
+
+  .scanner-card-heading {
+    flex-direction: column;
+  }
+
+  .ticket-detail-row {
+    gap: 10px;
+  }
+
+  .ticket-detail-row strong {
+    max-width: 58%;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .scanner-camera-area {
+    padding: 7px;
+  }
+
+  .scanner-live-label {
+    font-size: 8px;
+  }
+
+  .ticket-scanner-header h1 {
+    font-size: 21px;
+  }
+
+  .ticket-scanner-main {
+    padding: 20px 12px;
+  }
+}

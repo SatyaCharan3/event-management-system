@@ -1,0 +1,268 @@
+
+/* ==========================================
+   ELITEEVENTS - GLOBAL DESIGN SYSTEM
+   Midnight Purple + Violet + Orange
+========================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* MAIN COLOURS */
+  --bg: #10101A;
+  --bg-secondary: #151420;
+  --card: #191925;
+  --card-hover: #211E32;
+
+  /* TEXT COLOURS */
+  --text: #A5A2B5;
+  --text-h: #F5F3FF;
+  --text-muted: #89859B;
+
+  /* ACCENTS */
+  --accent: #8657FF;
+  --accent-hover: #6935E8;
+  --accent-light: #A78BFA;
+  --accent-bg: rgba(134, 87, 255, 0.13);
+  --accent-border: rgba(134, 87, 255, 0.35);
+
+  /* SECONDARY ACCENT */
+  --orange: #FF9B62;
+  --orange-bg: rgba(255, 155, 98, 0.13);
+
+  /* STATUS */
+  --success: #55D6A1;
+  --danger: #FF7373;
+  --warning: #FFC477;
+
+  /* BORDERS AND SHADOWS */
+  --border: #302A43;
+  --code-bg: #211E32;
+  --social-bg: rgba(134, 87, 255, 0.08);
+
+  --shadow:
+    0 10px 30px rgba(0, 0, 0, 0.22),
+    0 4px 10px rgba(0, 0, 0, 0.12);
+
+  --sans: "Inter", "Segoe UI", Roboto, sans-serif;
+  --heading: "Inter", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.18px;
+
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+/* ==========================================
+   ROOT
+========================================== */
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+}
+
+/* ==========================================
+   HEADINGS
+========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 36px;
+  letter-spacing: -0.8px;
+}
+
+h2 {
+  font-size: 25px;
+  letter-spacing: -0.4px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+h4 {
+  font-size: 17px;
+}
+
+p {
+  color: var(--text);
+  margin: 0;
+}
+
+/* ==========================================
+   LINKS
+========================================== */
+
+a {
+  color: var(--accent-light);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--orange);
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+input,
+textarea,
+select {
+  font-family: var(--sans);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+table {
+  border-color: var(--border);
+}
+
+th {
+  color: var(--accent-light);
+}
+
+td {
+  color: var(--text-h);
+}
+
+/* ==========================================
+   CODE
+========================================== */
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 5px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 14px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+/* ==========================================
+   SELECTION
+========================================== */
+
+::selection {
+  background: rgba(134, 87, 255, 0.35);
+  color: #FFFFFF;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #10101A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #39304F;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8657FF;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}
